@@ -19,6 +19,9 @@ $month_names = [
     5 => 'Maio', 6 => 'Junho', 7 => 'Julho', 8 => 'Agosto',
     9 => 'Setembro', 10 => 'Outubro', 11 => 'Novembro', 12 => 'Dezembro'
 ];
+if (site_language() === 'en') {
+    $month_names = [1=>'January',2=>'February',3=>'March',4=>'April',5=>'May',6=>'June',7=>'July',8=>'August',9=>'September',10=>'October',11=>'November',12=>'December'];
+}
 ?>
 
 
@@ -35,7 +38,7 @@ $month_names = [
         <div class="panel-head">
             <div>
                 <h2>Seu calendário</h2>
-                <p><?= e($month_names[$month]) ?> de <?= $year ?></p>
+                <p><?= e($month_names[$month]) ?><?= site_language() === 'en' ? ' ' : ' de ' ?><?= $year ?></p>
             </div><a href="calendar.php">Ver tudo →</a>
         </div>
         <div class="weekdays">
@@ -50,8 +53,8 @@ $month_names = [
     </div>
 
     <div class="panel profile-card"><span class="eyebrow">SEU PERFIL CAPILAR</span>
-        <h2><?= e($user['hair_type']) ?> <?= $user['curl_pattern'] ? '· ' . e($user['curl_pattern']) : '' ?></h2>
-        <div class="profile-tags"><span><?= e($user['porosity']) ?> porosidade</span><span>Espessura
+        <h2><?= e(site_text($user['hair_type'], ['Liso'=>'Straight','Ondulado'=>'Wavy','Cacheado'=>'Curly','Crespo'=>'Coily'][$user['hair_type']] ?? $user['hair_type'])) ?> <?= $user['curl_pattern'] ? '· ' . e($user['curl_pattern']) : '' ?></h2>
+        <div class="profile-tags"><span><?= e(site_text($user['porosity'], ['Baixa'=>'Low','Média'=>'Medium','Alta'=>'High'][$user['porosity']] ?? $user['porosity'])) ?> porosidade</span><span>Espessura
                 <?= e($user['thickness']) ?></span></div>
         <p><?= e($user['needs'] ?: 'Você ainda não cadastrou suas principais necessidades.') ?></p><a class="text-link"
             href="meucabelo.php">Editar perfil →</a>

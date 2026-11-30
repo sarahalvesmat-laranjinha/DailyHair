@@ -1,9 +1,10 @@
+<?php require_once __DIR__ . '/locale.php'; ?>
 <?php
 header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
 ?>
 <!doctype html>
-<html lang="pt-BR">
+<html lang="<?= site_language() === 'en' ? 'en' : 'pt-BR' ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,8 +21,11 @@ header('Referrer-Policy: no-referrer');
 .auth-form label:not(:first-child){margin-top:16px}
 :focus-visible{outline:3px solid var(--terracotta);outline-offset:3px}
 </style>
+<link rel="stylesheet" href="language.css">
+<script src="language.js" defer></script>
 </head>
 <body class="auth-page">
+<?= site_language_switcher() ?>
 <div class="auth-top" aria-hidden="true"></div>
 <main class="auth-card">
 <div class="logo-circle"><img src="Logo.png" alt="Daily Hair"></div>

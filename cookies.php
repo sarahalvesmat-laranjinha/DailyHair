@@ -1,5 +1,9 @@
+<?php require_once __DIR__ . '/locale.php'; ?>
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Declaração de Cookies — Daily Hair</title><link rel="stylesheet" href="cookie-consent.css"><style>body{margin:0;background:#f8f1e9;color:#403331;font:16px/1.65 Arial,sans-serif}main{max-width:820px;margin:36px auto;padding:30px;background:#fffaf6;border-radius:16px}h1,h2{color:#b64e2e}a{color:#a94427}table{border-collapse:collapse;width:100%}th,td{text-align:left;border:1px solid #e6d8cd;padding:12px}@media(max-width:600px){main{margin:12px;padding:20px}}</style></head><body><main>
+<html lang="<?= site_language() === 'en' ? 'en' : 'pt-BR' ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Declaração de Cookies — Daily Hair</title><link rel="stylesheet" href="cookie-consent.css"><style>body{margin:0;background:#f8f1e9;color:#403331;font:16px/1.65 Arial,sans-serif}main{max-width:820px;margin:36px auto;padding:30px;background:#fffaf6;border-radius:16px}h1,h2{color:#b64e2e}a{color:#a94427}table{border-collapse:collapse;width:100%}th,td{text-align:left;border:1px solid #e6d8cd;padding:12px}@media(max-width:600px){main{margin:12px;padding:20px}}</style><link rel="stylesheet" href="language.css">
+<script src="language.js" defer></script>
+</head><body>
+<?= site_language_switcher() ?><main>
 <a href="index.php">← Voltar ao Daily Hair</a>
 <h1>Declaração de Cookies</h1>
 <p>Última atualização: 15 de outubro de 2026.</p>

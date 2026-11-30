@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/locale.php'; ?>
 <?php if (empty($dh_footer_without_main)): ?></main><?php endif; ?>
 
 <footer class="dh-site-footer" aria-label="Rodapé do Daily Hair">

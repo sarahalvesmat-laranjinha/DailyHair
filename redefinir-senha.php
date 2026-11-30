@@ -1,5 +1,6 @@
+<?php require_once __DIR__ . '/locale.php'; ?>
 <!doctype html>
-<html lang="pt-BR">
+<html lang="<?= site_language() === 'en' ? 'en' : 'pt-BR' ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,8 +26,11 @@ body.auth-page[data-auth-page="password-confirm"] .auth-top{position:absolute;to
 .dh-reset-entry .create-account{text-align:center}
 @media(max-width:480px){.dh-reset-entry{padding:110px 16px 30px}.dh-reset-entry .auth-card{padding:30px 22px}}
 </style>
+<link rel="stylesheet" href="language.css">
+<script src="language.js" defer></script>
 </head>
 <body class="auth-page" data-auth-page="password-confirm">
+<?= site_language_switcher() ?>
 <main class="dh-reset-entry">
 <div class="auth-top"></div>
 <section class="auth-card">

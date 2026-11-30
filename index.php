@@ -1,16 +1,12 @@
 <?php
 
 require_once __DIR__ . '/auth.php';
+// Update language before redirecting logged-in users.
+$lang = site_language();
 if (!empty($_SESSION['user_id'])) {
     header('Location: dashboard.php');
     exit;
 }
-
-// Language preference for the login screen.
-if (isset($_GET['lang']) && in_array($_GET['lang'], ['pt', 'en'], true)) {
-    $_SESSION['site_language'] = $_GET['lang'];
-}
-$lang = $_SESSION['site_language'] ?? 'pt';
 $isEnglish = $lang === 'en';
 
 if (!function_exists('login_text')) {
@@ -65,6 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="language.css">
+    <script src="language.js" defer></script>
     <script src="password-visibility.js" defer></script>
     <style>
       body.auth-page{display:block;padding:0}
@@ -79,13 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="auth-page" data-auth-page="login">
     <main class="dh-auth-entry">
     <div class="auth-top"></div>
-    <div class="language-switcher">
-        <label for="site-language" class="sr-only"><?= login_text('Idioma do site', 'Website language') ?></label>
-        <select id="site-language" aria-label="<?= login_text('Idioma do site', 'Website language') ?>" onchange="window.location.href='index.php?lang='+this.value">
-            <option value="pt" <?= !$isEnglish ? 'selected' : '' ?>>🇧🇷 Português</option>
-            <option value="en" <?= $isEnglish ? 'selected' : '' ?>>🇺🇸 English</option>
-        </select>
-    </div>
+    <?= site_language_switcher() ?>
     <section class="auth-card">
     <div class="logo-circle"><img src="Imagem%20do%20ChatGPT%2027%20de%20out.%20de%202026%2C%2014_26_48%20%281%29.png" alt="Daily Hair"></div>
     <h1><?= login_text('Bem-vindo de volta!', 'Welcome back!') ?></h1>

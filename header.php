@@ -10,7 +10,7 @@ $page = basename($_SERVER['PHP_SELF']);
 
 <!doctype html>
 
-<html lang="pt-BR">
+<html lang="<?= site_language() === 'en' ? 'en' : 'pt-BR' ?>">
 
 <head>
 
@@ -33,6 +33,8 @@ $page = basename($_SERVER['PHP_SELF']);
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="language.css">
+    <script src="language.js" defer></script>
     <link rel="stylesheet" href="mobile.css?v=<?= filemtime(__DIR__ . '/mobile.css') ?>">
 
     <?php if (!empty($extra_css) && $extra_css !== 'style.css'): ?>
@@ -48,6 +50,7 @@ $page = basename($_SERVER['PHP_SELF']);
 
     <header class="topbar">
 
+        <?= site_language_switcher() ?>
         <!-- LOGO -->
         <a class="brand" href="dashboard.php">
 

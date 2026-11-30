@@ -3,15 +3,18 @@ require_once __DIR__ . '/auth.php';
 $_SESSION['auth_csrf'] ??= bin2hex(random_bytes(32));
 ?>
 <!doctype html>
-<html lang="pt-BR">
+<html lang="<?= site_language() === 'en' ? 'en' : 'pt-BR' ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="auth-csrf" content="<?= e($_SESSION['auth_csrf']) ?>">
     <title>Recuperar senha — Daily Hair</title>
     <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="language.css">
+<script src="language.js" defer></script>
 </head>
 <body class="auth-page" data-auth-page="reset">
+<?= site_language_switcher() ?>
     <div class="auth-top"></div>
     <section class="auth-card">
         <div class="logo-circle"><img src="Imagem%20do%20ChatGPT%2027%20de%20out.%20de%202026%2C%2014_26_48%20%281%29.png" alt="Daily Hair"></div>

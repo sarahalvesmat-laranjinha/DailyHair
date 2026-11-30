@@ -1,5 +1,6 @@
+<?php require_once __DIR__ . '/locale.php'; ?>
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="<?= site_language() === 'en' ? 'en' : 'pt-BR' ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -122,8 +123,11 @@
     }
 </style>
 
+<link rel="stylesheet" href="language.css">
+<script src="language.js" defer></script>
 </head>
 <body>
+<?= site_language_switcher() ?>
 
 <div class="topbar"></div>
 

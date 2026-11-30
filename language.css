@@ -1,0 +1,15 @@
+/* Square language selector in Daily Hair's wine palette. */
+.dh-language-switcher{display:inline-flex;align-items:center;z-index:6}
+.dh-language-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.dh-language-switcher select{appearance:none;-webkit-appearance:none;min-height:40px;width:154px;max-width:100%;box-sizing:border-box;font:600 13px 'DM Sans',sans-serif;color:var(--wine,#70283e);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2370283e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid #d8c3ca;border-radius:3px;padding:9px 34px 9px 12px;cursor:pointer}
+.dh-language-switcher select:hover{background-color:#faf4f6;border-color:var(--wine,#70283e)}
+.dh-language-switcher select:focus-visible{outline:2px solid var(--wine,#70283e);outline-offset:3px}
+body.auth-page .dh-language-switcher{position:absolute;right:24px;top:104px}
+body[data-auth-page="login"] .dh-auth-entry > .dh-language-switcher{top:76px;right:30px}
+body[data-auth-page="login"] .dh-auth-entry{padding-top:140px}
+.topbar .dh-language-switcher{margin-inline:10px}
+@media(max-width:750px){body.auth-page .dh-language-switcher{right:14px;top:100px}.topbar .dh-language-switcher{margin:4px}body[data-auth-page="login"] .dh-auth-entry > .dh-language-switcher{top:70px;right:16px}body[data-auth-page="login"] .dh-auth-entry{padding-top:130px}}
+
+/* Keep the language control at the upper left of the shared navigation. */
+.topbar > .dh-language-switcher{order:-10;flex:0 0 auto;margin:0 12px 0 0;align-self:center}
+@media(max-width:750px){.topbar > .dh-language-switcher{margin:0 6px 0 0}.topbar > .dh-language-switcher select{width:116px;padding-left:7px;padding-right:23px;background-position:right 5px center;font-size:12px}}
