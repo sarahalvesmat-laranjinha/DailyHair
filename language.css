@@ -9,3 +9,7 @@ body[data-auth-page="login"] .dh-auth-entry > .dh-language-switcher{top:76px;rig
 body[data-auth-page="login"] .dh-auth-entry{padding-top:140px}
 .topbar .dh-language-switcher{margin-inline:10px}
 @media(max-width:750px){body.auth-page .dh-language-switcher{right:14px;top:100px}.topbar .dh-language-switcher{margin:4px}body[data-auth-page="login"] .dh-auth-entry > .dh-language-switcher{top:70px;right:16px}body[data-auth-page="login"] .dh-auth-entry{padding-top:130px}}
+
+/* Keep the language control at the upper left of the shared navigation. */
+.topbar > .dh-language-switcher{order:-10;flex:0 0 auto;margin:0 12px 0 0;align-self:center}
+@media(max-width:750px){.topbar > .dh-language-switcher{margin:0 6px 0 0}.topbar > .dh-language-switcher select{width:116px;padding-left:7px;padding-right:23px;background-position:right 5px center;font-size:12px}}
