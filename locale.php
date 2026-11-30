@@ -7,9 +7,12 @@ if (session_status() === PHP_SESSION_NONE && PHP_SAPI !== 'cli') {
 }
 if (isset($_GET['lang']) && is_string($_GET['lang']) && in_array($_GET['lang'], ['pt', 'en'], true)) {
     $_SESSION['site_language'] = $_GET['lang'];
+    if (PHP_SAPI !== 'cli' && !headers_sent()) {
+        setcookie('dh_language', $_GET['lang'], ['expires'=>time()+31536000,'path'=>'/','secure'=>(!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https','httponly'=>true,'samesite'=>'Lax']);
+    }
 }
 if (!isset($_SESSION['site_language']) || !in_array($_SESSION['site_language'], ['pt', 'en'], true)) {
-    $_SESSION['site_language'] = 'pt';
+    $_SESSION['site_language'] = (($_COOKIE['dh_language'] ?? '') === 'en') ? 'en' : 'pt';
 }
 function site_language(): string {
     return $_SESSION['site_language'] === 'en' ? 'en' : 'pt';
