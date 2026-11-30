@@ -7,7 +7,9 @@ import {
 import { firebaseConfig } from './firebase-config.php';
 
 const auth = getAuth(initializeApp(firebaseConfig));
-auth.languageCode = 'pt-BR';
+const english = document.documentElement.lang === 'en';
+auth.languageCode = english ? 'en' : 'pt-BR';
+const localized = (pt, en) => english ? en : pt;
 const page = document.body.dataset.authPage;
 const form = document.querySelector('form.auth-form');
 const message = document.querySelector('#firebase-message');
@@ -32,25 +34,25 @@ async function openPhpSession(user, profile = {}) {
     })
   });
   const result = await response.json();
-  if (!response.ok || !result.ok) throw new Error(result.error || 'Não foi possível entrar.');
+  if (!response.ok || !result.ok) throw new Error(result.error || localized("Não foi possível entrar.", "Unable to sign in."));
   window.location.assign('dashboard.php');
 }
 
 function friendlyError(error) {
   switch (error.code) {
-    case 'auth/email-already-in-use': return 'Este e-mail já está cadastrado no Firebase.';
-    case 'auth/invalid-email': return 'Informe um e-mail válido.';
-    case 'auth/weak-password': return 'Escolha uma senha mais forte.';
-    case 'auth/invalid-credential': return 'E-mail ou senha incorretos. Se sua conta é antiga, use o acesso anterior.';
-    case 'auth/popup-closed-by-user': return 'A janela do Google foi fechada.';
-    case 'auth/unauthorized-domain': return 'Adicione este domínio aos domínios autorizados no Firebase.';
-    default: return error.message || 'Não foi possível continuar.';
+    case 'auth/email-already-in-use': return localized("Este e-mail já está cadastrado no Firebase.", "This email is already registered.");
+    case 'auth/invalid-email': return localized("Informe um e-mail válido.", "Enter a valid email address.");
+    case 'auth/weak-password': return localized("Escolha uma senha mais forte.", "Choose a stronger password.");
+    case 'auth/invalid-credential': return localized("E-mail ou senha incorretos. Se sua conta é antiga, use o acesso anterior.", "Incorrect email or password. For an older account, try your previous sign-in method.");
+    case 'auth/popup-closed-by-user': return localized("A janela do Google foi fechada.", "The Google sign-in window was closed.");
+    case 'auth/unauthorized-domain': return localized("Adicione este domínio aos domínios autorizados no Firebase.", "Add this domain to Firebase authorized domains.");
+    default: return error.message || localized("Não foi possível continuar.", "Unable to continue.");
   }
 }
 
 if (page && form) {
   if (!firebaseConfig.apiKey || !firebaseConfig.authDomain || !firebaseConfig.projectId || !firebaseConfig.appId) {
-    show('Configure as variáveis FIREBASE_WEB_* no servidor antes de usar o Firebase.');
+    show(localized("Configure as variáveis FIREBASE_WEB_* no servidor antes de usar o Firebase.", "Configure FIREBASE_WEB_* server variables before using Firebase."));
   }
 
   form.addEventListener('submit', async (event) => {
@@ -62,11 +64,11 @@ if (page && form) {
       const email = String(data.get('email') || '').trim();
       if (page === 'reset') {
         await sendPasswordResetEmail(auth, email);
-        show('Se o e-mail estiver no Firebase, você receberá um link de redefinição.', true);
+        show(localized("Se o e-mail estiver no Firebase, você receberá um link de redefinição.", "If the email is registered, you will receive a password reset link."), true);
       } else if (page === 'register') {
-        if (!form.checkValidity()) { form.reportValidity(); throw new Error('Preencha os campos obrigatórios do cadastro.'); }
-        if (data.get('password') !== data.get('confirm')) throw new Error('As senhas não coincidem.');
-        if (!data.get('aceite_termos')) throw new Error('Aceite os termos para criar a conta.');
+        if (!form.checkValidity()) { form.reportValidity(); throw new Error(localized("Preencha os campos obrigatórios do cadastro.", "Please complete all required fields.")); }
+        if (data.get('password') !== data.get('confirm')) throw new Error(localized("As senhas não coincidem.", "Passwords do not match."));
+        if (!data.get('aceite_termos')) throw new Error(localized("Aceite os termos para criar a conta.", "Accept the terms to create an account."));
         await setPersistence(auth, inMemoryPersistence);
         const credential = await createUserWithEmailAndPassword(auth, email, String(data.get('password')));
         await openPhpSession(credential.user, {
@@ -92,11 +94,11 @@ if (page && form) {
   google?.addEventListener('click', async () => {
     if (page === 'register' && !form.querySelector('[name="curl_pattern"]').value) {
       form.querySelector('[name="curl_pattern"]').reportValidity();
-      show('Escolha a curvatura do seu cabelo antes de continuar com Google.');
+      show(localized("Escolha a curvatura do seu cabelo antes de continuar com Google.", "Choose your curl pattern before continuing with Google."));
       return;
     }
     if (page === 'register' && !form.querySelector('[name="aceite_termos"]').checked) {
-      show('Aceite os termos para criar a conta.');
+      show(localized("Aceite os termos para criar a conta.", "Accept the terms to create an account."));
       return;
     }
     google.disabled = true;
