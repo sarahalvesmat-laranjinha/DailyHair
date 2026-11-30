@@ -30,6 +30,7 @@
   }
   document.addEventListener('DOMContentLoaded', () => {
     translate(document.body);
+    document.title = document.title.replace(/^(.+?)(?=\s*[—-]\s*Daily\s*Hair)/, (part) => dictionary[part.trim()] || part);
     const observer = new MutationObserver(records => {
       for (const record of records) {
         for (const node of record.addedNodes) if (node.nodeType === 1) translate(node);
