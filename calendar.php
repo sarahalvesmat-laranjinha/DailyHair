@@ -592,6 +592,9 @@ $monthNames = [
     12 => 'Dezembro'
 ];
 
+if (site_language() === 'en') {
+    $monthNames = [1=>'January',2=>'February',3=>'March',4=>'April',5=>'May',6=>'June',7=>'July',8=>'August',9=>'September',10=>'October',11=>'November',12=>'December'];
+}
 $monthName = $monthNames[$month];
 
 ?>
@@ -620,8 +623,8 @@ $monthName = $monthNames[$month];
         Uma rotina baseada nas informações do seu perfil:
 
         <strong>
-            <?= e($hairType) ?>,
-            <?= e($porosity) ?> porosidade
+            <?= e(site_text($hairType, ['Liso'=>'straight','Ondulado'=>'wavy','Cacheado'=>'curly','Crespo'=>'coily'][$hairType] ?? $hairType)) ?>,
+            <?= e(site_text($porosity, ['Baixa'=>'low','Média'=>'medium','Alta'=>'high'][$porosity] ?? $porosity)) ?> <?= site_text('porosidade','porosity') ?>
         </strong>.
 
     </p>
