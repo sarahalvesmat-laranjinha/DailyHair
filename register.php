@@ -14,7 +14,7 @@ $error = '';
 
 <!doctype html>
 
-<html lang="pt-BR">
+<html lang="<?= site_language() === 'en' ? 'en' : 'pt-BR' ?>">
 
 <head>
 
@@ -41,9 +41,12 @@ $error = '';
     <link rel="stylesheet" href="style.css">
     <script src="password-visibility.js" defer></script>
 
+<link rel="stylesheet" href="language.css">
+<script src="language.js" defer></script>
 </head>
 
 <body class="auth-page" data-auth-page="register">
+<?= site_language_switcher() ?>
 
     <div class="auth-top"></div>
 
