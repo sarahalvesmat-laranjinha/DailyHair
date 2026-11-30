@@ -37,3 +37,5 @@ function verify_csrf(): void {
         exit('Solicitação inválida. Atualize a página e tente novamente.');
     }
 }
+
+require_once __DIR__ . '/locale.php';
