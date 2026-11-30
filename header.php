@@ -50,6 +50,7 @@ $page = basename($_SERVER['PHP_SELF']);
 
     <header class="topbar">
 
+        <?= site_language_switcher() ?>
         <!-- LOGO -->
         <a class="brand" href="dashboard.php">
 
@@ -107,7 +108,6 @@ $page = basename($_SERVER['PHP_SELF']);
 
 
         <!-- USUÁRIO -->
-        <?= site_language_switcher() ?>
         <div class="user-menu">
 
             <a class="avatar" href="perfil-publico.php?id=<?= (int)$user['id'] ?>">
