@@ -9,7 +9,11 @@
     const value = node.nodeValue;
     const trimmed = value.trim();
     if (!trimmed) return;
-    const translated = exact(trimmed);
+    let translated = exact(trimmed);
+    if (!translated) {
+      const count = trimmed.match(/^(\\d+) produtos? encontrados?$/);
+      if (count) translated = count[1] + (count[1] === '1' ? ' product found' : ' products found');
+    }
     if (translated) node.nodeValue = value.replace(trimmed, translated);
   }
   function translate(root) {
@@ -33,7 +37,10 @@
     document.title = document.title.replace(/^(.+?)(?=\s*[—-]\s*Daily\s*Hair)/, (part) => dictionary[part.trim()] || part);
     const observer = new MutationObserver(records => {
       for (const record of records) {
-        for (const node of record.addedNodes) if (node.nodeType === 1) translate(node);
+        for (const node of record.addedNodes) {
+          if (node.nodeType === 1) translate(node);
+          if (node.nodeType === 3 && node.parentElement && !node.parentElement.closest(excluded)) translateNode(node);
+        }
       }
     });
     observer.observe(document.body, { childList: true, subtree: true });
