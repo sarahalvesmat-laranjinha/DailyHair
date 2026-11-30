@@ -1,0 +1,7 @@
+/* Shared language control: unobtrusive on desktop and mobile. */
+.dh-language-switcher{display:inline-flex;align-items:center;gap:8px;z-index:6}
+.dh-language-label{font:600 12px 'DM Sans',sans-serif;color:#694c45}
+.dh-language-switcher select{font:600 13px 'DM Sans',sans-serif;color:#5b392d;background:#fff;border:1px solid #e5d5ce;border-radius:24px;padding:9px 12px;cursor:pointer;max-width:160px}
+body.auth-page .dh-language-switcher{position:absolute;right:24px;top:24px}
+.topbar .dh-language-switcher{margin-inline:10px}
+@media(max-width:750px){body.auth-page .dh-language-switcher{right:14px;top:14px}.topbar .dh-language-switcher{margin:4px}.dh-language-label{display:none}}
